@@ -1,0 +1,440 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #ffffff;
+    color: #333333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 70vw;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Header Styles */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.main-title {
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #1a1a1a;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #666666;
+    margin-bottom: 6px;
+}
+
+/* Section Styles */
+.section {
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #1a1a1a;
+}
+
+.section-hint {
+    font-size: 13px;
+    color: #888888;
+    margin-bottom: 16px;
+    font-style: italic;
+}
+
+
+/* Card Grid */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+/* Card Styles */
+.card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    position: relative;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 3;
+    pointer-events: none;
+    border-radius: 12px;
+}
+
+.card::after {
+    content: '바로가기';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: linear-gradient(135deg, #beea66 0%, #66eaaa 100%);
+    color: rgb(255, 255, 255);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 4;
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15),
+                0 4px 16px rgba(102, 126, 234, 0.2);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card:hover::after {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.card:hover .card-image {
+    transform: scale(1.05);
+    filter: brightness(0.7);
+}
+
+.card:hover .card-content {
+    opacity: 0.3;
+}
+
+.card:hover .card-title {
+    color: #667eea;
+}
+
+/* Featured Card Styles */
+.card.featured {
+    border: 3px solid #667eea;
+    box-shadow: 0 8px 24px rgba(102, 126, 234, 0.25),
+                0 0 0 2px rgba(102, 126, 234, 0.1);
+    animation: pulse-border 2s ease-in-out infinite;
+    position: relative;
+}
+
+.card.featured::before {
+    content: '⭐';
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+    color: white;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 15;
+    letter-spacing: 0.5px;
+    opacity: 1 !important;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+    width: auto !important;
+    height: auto !important;
+    left: auto !important;
+    bottom: auto !important;
+}
+
+.card.featured:hover {
+    border-color: #764ba2;
+    box-shadow: 0 12px 32px rgba(102, 126, 234, 0.35),
+                0 0 0 2px rgba(118, 75, 162, 0.15);
+}
+
+/* Featured 카드의 배지는 호버 시에도 항상 표시 */
+.card.featured:hover::before {
+    opacity: 1 !important;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+}
+
+@keyframes pulse-border {
+    0%, 100% {
+        box-shadow: 0 8px 24px rgba(102, 126, 234, 0.25),
+                    0 0 0 2px rgba(102, 126, 234, 0.1);
+    }
+    50% {
+        box-shadow: 0 10px 28px rgba(102, 126, 234, 0.35),
+                    0 0 0 3px rgba(102, 126, 234, 0.15);
+    }
+}
+
+.card-image {
+    width: 100%;
+    height: 120px;
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 0;
+}
+
+.card-image-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.placeholder-image {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    padding: 8px;
+}
+
+.placeholder-image.red {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.card-content {
+    padding: 12px;
+    position: relative;
+    z-index: 1;
+    background-color: #ffffff;
+    transition: all 0.4s ease;
+}
+
+.card-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #1a1a1a;
+    line-height: 1.3;
+    transition: color 0.3s ease;
+}
+
+.card-subtitle {
+    font-size: 11px;
+    color: #666666;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.card-description {
+    font-size: 12px;
+    color: #555555;
+    margin-bottom: 8px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    font-size: 10px;
+}
+
+.card-tag {
+    background-color: #e8f4f8;
+    color: #0066cc;
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.card-provider {
+    color: #888888;
+    font-weight: 500;
+}
+
+.card-duration {
+    color: #888888;
+}
+
+.card-provider::after {
+    content: " •";
+    margin-left: 4px;
+}
+
+/* Footer Styles */
+.footer {
+    margin-top: 100px;
+    padding-top: 40px;
+    border-top: 1px solid #e0e0e0;
+    text-align: left;
+}
+
+.footer-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #666666;
+    margin-bottom: 20px;
+}
+
+.inflearn-description {
+    max-width: 900px;
+    margin: 0 0 20px 0;
+    padding: 20px 30px;
+    background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 100%);
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+}
+
+.description-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #495057;
+    margin: 0;
+}
+
+.inflearn-info-box {
+    max-width: 900px;
+    margin: 0;
+    padding: 30px 40px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e9ecef;
+    text-align: left;
+}
+
+.info-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #495057;
+    margin-bottom: 16px;
+}
+
+.info-text:last-child {
+    margin-bottom: 0;
+}
+
+.info-link {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.info-link:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .container {
+        max-width: 85vw;
+    }
+    
+    .card-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        max-width: 90vw;
+    }
+    
+    .main-title {
+        font-size: 36px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .card-image {
+        height: 100px;
+    }
+
+}
+
+@media (max-width: 480px) {
+    .container {
+        max-width: 95vw;
+        padding: 20px 16px;
+    }
+
+    .main-title {
+        font-size: 28px;
+    }
+
+    .section-title {
+        font-size: 24px;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .inflearn-description {
+        padding: 16px 20px;
+    }
+
+    .description-text {
+        font-size: 14px;
+    }
+
+    .toggle-button {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    .inflearn-info-box {
+        padding: 20px 24px;
+    }
+
+    .info-text {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+}
